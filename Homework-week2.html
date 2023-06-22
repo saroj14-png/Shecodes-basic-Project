@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather report</title>
+  </head>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    h1 {
+      color: #1a64d6;
+      text-align: center;
+      font-size: 34px;
+      margin: 0 auto;
+      line-height: 50px;
+    }
+    h2 {
+      font-size: 34px;
+      text-align: center;
+      margin: 8px auto;
+    }
+    h3 {
+      margin: 20px auto;
+      font-weight: 700;
+    }
+    ul {
+      display: block;
+      margin: 0 auto;
+      list-style-type: none;
+      text-align: center;
+      padding: 24px 0;
+      width: 420px;
+    }
+    li {
+      padding: 10px 0px;
+      color: black;
+      border-radius: 15px;
+    }
+    li:hover {
+      background: #fefbef;
+      fill-opacity: 50%;
+    }
+    p {
+      font-family: monospace;
+      font-size: 18px;
+      text-align: center;
+      opacity: 0.6;
+    }
+    button {
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: lighter;
+      display: block;
+      margin: 10px auto;
+      color: white;
+      font-size: 16px;
+      border: 1px solid #1a64d8;
+      background-color: #1a64d8;
+      padding: 20px 26px 20px 26px;
+      border-radius: 30px;
+      line-height: 22px;
+      transition: all 200ms ease-in-out;
+      box-shadow: rgba(37, 39, 89, 0.08) 0px 8px 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      color: #1a64d8;
+      background-color: white;
+      border: 1px solid #1a64d6;
+    }
+    .current {
+      font-weight: normal;
+    }
+  </style>
+  <body>
+    <h1>
+      🌤️
+      <br />
+      Currently 21˚ in Tokyo
+    </h1>
+    <h2><span class="current">13˚ /</span> 23˚</h2>
+    <ul>
+      <li>
+        <h3>🌧️ Tomorrow</h3>
+        <p>
+          10˚ /
+          <strong>22˚</strong>
+        </p>
+      </li>
+      <li>
+        <h3>⛅️ Saturday</h3>
+        <p>
+          15˚ /
+          <strong>17˚</strong>
+        </p>
+      </li>
+      <li>
+        <h3>☀️ Sunday</h3>
+        <p>
+          25˚ /
+          <strong>28˚</strong>
+        </p>
+      </li>
+    </ul>
+    <button>Change city</button>
+    <p>Coded by Saroj Powar</p>
+    <script>
+      function changecity() {
+        let city = prompt("What city do you live in?");
+        let temp = prompt("What temprature is it?");
+        let h1 = document.querySelector("h1");
+        if (temp >= 0) {
+          h1.innerHTML =
+            "😃" + "<br>" + "Currently " + temp + "&deg" + "c in " + city;
+        }
+        if (temp < 0) {
+          h1.innerHTML =
+            "🥶️" + "<br>" + "Currently " + temp + "&deg" + "c in " + city;
+        }
+      }
+      let changecityButton = document.querySelector("button");
+      changecityButton.addEventListener("click", changecity);
+    </script>
+  </body>
+</html>
